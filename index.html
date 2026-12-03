@@ -397,49 +397,34 @@
       mask-image: radial-gradient(circle, #000 30%, transparent 72%);
     }
     .avatar-hero {
-      width: 258px;
-      height: 308px;
+      width: 170px;
+      height: 170px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, .96);
-      border-radius: 140px 140px 36px 36px;
+      border: 8px solid rgba(255, 255, 255, .88);
+      border-radius: 50%;
       background:
-        radial-gradient(circle at 72% 18%, rgba(255, 255, 255, .92) 0 9%, transparent 9.6%),
-        linear-gradient(160deg, #e7f4dd 0%, #f8f0e2 54%, #eed7c3 100%);
-      box-shadow:
-        0 30px 60px rgba(69, 92, 61, .16),
-        0 2px 0 rgba(255, 255, 255, .8) inset;
-      overflow: hidden;
+        radial-gradient(circle at 38% 30%, #fff7df 0 16%, transparent 17%),
+        linear-gradient(145deg, #ffd7a8, #f39a76 72%);
+      box-shadow: 0 24px 50px rgba(101, 75, 44, .16);
+      font-size: 76px;
       position: relative;
       animation: float 6s ease-in-out infinite;
-      isolation: isolate;
     }
-    .avatar-hero::before {
-      content: "";
-      position: absolute;
-      inset: 11px;
-      z-index: 0;
-      border: 1px solid rgba(37, 100, 73, .14);
-      border-radius: 132px 132px 28px 28px;
-      pointer-events: none;
-    }
-    .avatar-hero .yoyo-svg { width: 100%; height: 100%; display: block; transform: translateY(7px) scale(1.035); }
     .avatar-hero::after {
       content: "柚柚";
       position: absolute;
-      right: 13px;
-      bottom: 14px;
-      z-index: 2;
-      padding: 7px 12px 8px;
+      right: -19px;
+      bottom: 8px;
+      padding: 7px 11px;
       border-radius: 99px;
-      border: 2px solid rgba(255, 255, 255, .96);
-      background: #e86f5b;
+      border: 3px solid #fff;
+      background: var(--coral);
       color: #fff;
       font-size: 12px;
       font-weight: 900;
-      letter-spacing: .12em;
-      box-shadow: 0 6px 16px rgba(141, 73, 51, .22);
-      transform: rotate(3deg);
+      letter-spacing: .08em;
+      transform: rotate(4deg);
     }
     .float-card {
       position: absolute;
@@ -861,9 +846,7 @@
       background: linear-gradient(145deg, #ffd8ac, #f2a178);
       font-size: 19px;
       box-shadow: inset 0 0 0 1px rgba(128, 76, 29, .08);
-      overflow: hidden;
     }
-    .mini-avatar .yoyo-svg { width: 100%; height: 100%; display: block; transform: scale(1.1); }
     .mini-avatar.npc { background: linear-gradient(145deg, var(--mint), #eff9e7); }
     .bubble {
       padding: 11px 13px;
@@ -11013,7 +10996,7 @@
     const CUSTOM_KEY = "ledgerquest.custom-content.v2";
     const LEGACY_CUSTOM_KEY = "ledgerquest.custom-content.v1";
     const CONTENT_SCHEMA_VERSION = 2;
-    const APP_VERSION = "v0.9.0";
+    const APP_VERSION = "v0.9.1";
     const PROGRESS_SYNC_SCHEMA = 1;
     const MODE_LABEL = {
       choice: "情景选择",
@@ -13606,164 +13589,12 @@
       return `--accent:${chapter.accent};--accent-soft:${chapter.accentSoft};`;
     }
 
-    const YOYO_ART = `
-      <defs>
-        <linearGradient id="yoyoHairBack" x1="94" y1="39" x2="230" y2="404" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#4a3034"/>
-          <stop offset=".3" stop-color="#2c1c20"/>
-          <stop offset=".74" stop-color="#1c1217"/>
-          <stop offset="1" stop-color="#100d11"/>
-        </linearGradient>
-        <linearGradient id="yoyoHairFront" x1="105" y1="48" x2="203" y2="210" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#5d3c40"/>
-          <stop offset=".38" stop-color="#332126"/>
-          <stop offset="1" stop-color="#1b1216"/>
-        </linearGradient>
-        <linearGradient id="yoyoSkin" x1="118" y1="58" x2="190" y2="214" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#ffe1ca"/>
-          <stop offset=".44" stop-color="#f8c8ac"/>
-          <stop offset=".78" stop-color="#f0b292"/>
-          <stop offset="1" stop-color="#df9578"/>
-        </linearGradient>
-        <linearGradient id="yoyoSkinNeck" x1="153" y1="182" x2="181" y2="266" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#e9a989"/>
-          <stop offset=".44" stop-color="#f5bea0"/>
-          <stop offset="1" stop-color="#e5a184"/>
-        </linearGradient>
-        <linearGradient id="yoyoJacket" x1="59" y1="273" x2="268" y2="420" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#33745b"/>
-          <stop offset=".42" stop-color="#225945"/>
-          <stop offset="1" stop-color="#123a2e"/>
-        </linearGradient>
-        <linearGradient id="yoyoBlouse" x1="132" y1="260" x2="180" y2="420" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#fffdf6"/>
-          <stop offset=".55" stop-color="#f7efdf"/>
-          <stop offset="1" stop-color="#e9ddc9"/>
-        </linearGradient>
-        <linearGradient id="yoyoLip" x1="143" y1="166" x2="181" y2="181" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#c96971"/>
-          <stop offset=".52" stop-color="#a84f5c"/>
-          <stop offset="1" stop-color="#8d3c4c"/>
-        </linearGradient>
-        <radialGradient id="yoyoCheek" cx="0" cy="0" r="1" gradientTransform="translate(127 151) rotate(9) scale(20 12)">
-          <stop offset="0" stop-color="#df7d81" stop-opacity=".34"/>
-          <stop offset="1" stop-color="#df7d81" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="yoyoCheekRight" cx="0" cy="0" r="1" gradientTransform="translate(194 149) rotate(-9) scale(19 11)">
-          <stop offset="0" stop-color="#df7d81" stop-opacity=".3"/>
-          <stop offset="1" stop-color="#df7d81" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="yoyoHalo" cx="0" cy="0" r="1" gradientTransform="translate(158 161) rotate(90) scale(147 124)">
-          <stop offset="0" stop-color="#fffaf0" stop-opacity=".96"/>
-          <stop offset=".65" stop-color="#fff7e8" stop-opacity=".66"/>
-          <stop offset="1" stop-color="#fff5df" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="yoyoSoft" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="8"/>
-        </filter>
-      </defs>
-
-      <circle cx="158" cy="166" r="142" fill="url(#yoyoHalo)"/>
-      <circle cx="158" cy="157" r="113" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="1.2"/>
-      <path d="M39 101C100 60 231 39 288 91" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round"/>
-      <circle cx="47" cy="170" r="5" fill="#e3ac7f" opacity=".34"/>
-      <circle cx="270" cy="202" r="7" fill="#84b58f" opacity=".22"/>
-
-      <path d="M92 117C76 67 105 34 158 30C211 27 239 61 228 115C220 154 241 199 260 250C282 309 269 369 243 421H68C44 365 46 305 67 248C82 207 85 159 92 117Z" fill="url(#yoyoHairBack)"/>
-      <path d="M79 196C65 245 57 295 71 342C78 367 92 387 102 409C70 385 49 349 47 302C46 260 59 220 79 196Z" fill="#0f0c10" opacity=".38"/>
-      <path d="M240 191C259 230 266 273 258 316C251 353 238 383 226 410C263 381 280 340 276 291C272 249 260 215 240 191Z" fill="#0d0b0e" opacity=".44"/>
-
-      <path d="M30 421C33 351 59 300 111 271L160 308L209 271C261 300 287 351 290 421Z" fill="url(#yoyoJacket)"/>
-      <path d="M121 257C132 277 145 293 160 306C175 293 188 277 199 257L227 291C193 313 177 364 176 421H144C143 364 127 313 93 291Z" fill="url(#yoyoBlouse)"/>
-      <path d="M128 240C143 247 177 247 192 240C186 269 174 284 160 296C146 284 134 269 128 240Z" fill="url(#yoyoBlouse)"/>
-      <path d="M111 271L160 308L139 340L104 292Z" fill="#275f4b"/>
-      <path d="M209 271L160 308L181 340L216 292Z" fill="#1a4c3b"/>
-      <path d="M121 257L160 306L144 320L104 290C105 278 111 266 121 257Z" fill="#3b7a62"/>
-      <path d="M199 257L160 306L176 320L216 290C215 278 209 266 199 257Z" fill="#2a6a53"/>
-      <path d="M93 291C113 313 136 349 144 421M227 291C207 313 184 349 176 421" fill="none" stroke="#0f392c" stroke-opacity=".48" stroke-width="1.4"/>
-      <path d="M121 257C132 276 146 293 160 306M199 257C188 276 174 293 160 306" fill="none" stroke="#d4c9b6" stroke-width="1.1" opacity=".75"/>
-
-      <path d="M140 186C139 215 138 239 127 258C140 271 181 272 197 258C185 238 182 214 181 186Z" fill="url(#yoyoSkinNeck)"/>
-      <path d="M140 188C143 219 151 237 160 246C169 236 178 219 181 188Z" fill="#d98f75" opacity=".22"/>
-      <path d="M134 251C145 259 175 260 187 250" fill="none" stroke="#b97762" stroke-opacity=".34" stroke-width="1.4"/>
-
-      <g transform="rotate(-1.2 160 125)">
-        <path d="M110 104C112 77 130 56 160 53C191 50 212 69 217 98C221 121 216 143 207 160C198 178 184 191 162 199C143 192 127 179 118 162C109 145 106 124 110 104Z" fill="url(#yoyoSkin)"/>
-        <path d="M205 100C213 105 219 115 217 127C216 136 209 140 203 136Z" fill="#edb090"/>
-        <path d="M111 110C104 117 103 128 108 137C112 143 118 140 120 133Z" fill="#e4a183"/>
-        <path d="M119 149C124 172 138 188 160 197C146 193 131 180 121 162C116 153 115 144 119 149Z" fill="#c97f6b" opacity=".13"/>
-        <path d="M199 107C208 126 207 149 198 167C191 181 179 192 168 196C185 184 196 167 202 147C205 134 204 118 199 107Z" fill="#c57864" opacity=".12"/>
-        <path d="M123 97C134 77 149 67 166 65C186 63 202 74 209 92C196 83 181 80 165 83C148 86 135 91 123 97Z" fill="#5a3739" opacity=".1"/>
-        <path d="M128 164C133 161 139 160 144 161C139 165 134 168 130 170M196 162C190 159 184 159 179 160C184 164 190 167 194 168" fill="none" stroke="#c37a68" stroke-width="1.9" stroke-linecap="round" opacity=".26"/>
-
-        <path d="M117 123C125 115 141 115 150 122C141 132 126 133 117 123Z" fill="#fffaf5"/>
-        <path d="M175 122C184 115 199 115 208 122C199 132 184 132 175 122Z" fill="#fffaf5"/>
-        <circle cx="134" cy="123" r="6.2" fill="#8b6047"/>
-        <circle cx="190" cy="122" r="6.2" fill="#8b6047"/>
-        <circle cx="134" cy="123" r="3.3" fill="#2a1b19"/>
-        <circle cx="190" cy="122" r="3.3" fill="#2a1b19"/>
-        <circle cx="132" cy="120.5" r="1.7" fill="#fff"/>
-        <circle cx="188" cy="119.5" r="1.65" fill="#fff"/>
-        <circle cx="136" cy="125.2" r=".85" fill="#fff" opacity=".66"/>
-        <circle cx="192" cy="124.2" r=".82" fill="#fff" opacity=".62"/>
-        <path d="M116 123C125 113 141 112 150 122C141 129 126 130 116 123Z" fill="none" stroke="#42282d" stroke-width="1.85" stroke-linecap="round"/>
-        <path d="M174 122C184 112 199 112 209 122C199 129 184 129 174 122Z" fill="none" stroke="#42282d" stroke-width="1.85" stroke-linecap="round"/>
-        <path d="M116 122L110 119M208 121L214 118" fill="none" stroke="#42282d" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M117 120C114 119 112 118 110 116M208 119C211 118 213 117 215 115" fill="none" stroke="#4c2c31" stroke-width=".85" stroke-linecap="round" opacity=".72"/>
-        <path d="M119 106C128 100 140 100 148 105C138 104 128 105 119 106Z" fill="#58383b"/>
-        <path d="M176 105C186 99 198 100 207 106C196 105 186 104 176 105Z" fill="#58383b"/>
-
-        <path d="M161 123C158 134 157 144 160 149C163 151 167 150 170 147" fill="none" stroke="#c87e69" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
-        <path d="M155 154C159 152 164 152 167 154C163 157 158 157 155 154Z" fill="#b76e61" opacity=".19"/>
-
-        <path d="M144 170C149 166 156 166 161 169C166 165 173 166 179 170C173 180 166 184 161 184C155 184 149 180 144 170Z" fill="url(#yoyoLip)"/>
-        <path d="M148 171C155 174 168 174 175 170" fill="none" stroke="#79323f" stroke-width=".9" stroke-linecap="round" opacity=".5"/>
-        <path d="M153 177C157 179 165 179 169 176" fill="none" stroke="#e9a6a1" stroke-width=".9" stroke-linecap="round" opacity=".58"/>
-        <path d="M141 168C143 166 146 166 148 168M181 168C178 166 175 166 173 168" fill="none" stroke="#a6515e" stroke-width=".9" stroke-linecap="round" opacity=".68"/>
-        <ellipse cx="128" cy="149" rx="19" ry="11" fill="url(#yoyoCheek)"/>
-        <ellipse cx="196" cy="148" rx="18" ry="10" fill="url(#yoyoCheekRight)"/>
-        <circle cx="203" cy="157" r="1.05" fill="#8f5a4d" opacity=".4"/>
-        <path d="M116 144C121 153 130 160 140 162C151 164 165 164 177 160C189 156 198 147 205 137" fill="none" stroke="#d5907a" stroke-width="1" opacity=".16"/>
-
-        <circle cx="112" cy="138" r="3.1" fill="#dbb266"/>
-        <path d="M112 142L110 150" fill="none" stroke="#c89b50" stroke-width="1.15"/>
-        <circle cx="110" cy="152" r="2.6" fill="#e4c276"/>
-        <circle cx="218" cy="135" r="2.7" fill="#dbb266"/>
-        <path d="M218 139L220 146" fill="none" stroke="#c89b50" stroke-width="1.05"/>
-        <circle cx="220" cy="148" r="2.2" fill="#e4c276"/>
-
-        <path d="M107 99C109 69 133 46 161 44C193 42 218 63 222 96C208 78 191 69 174 68C152 66 130 78 107 99Z" fill="url(#yoyoHairFront)"/>
-        <path d="M109 98C121 76 139 63 159 58C151 74 143 88 136 101C130 112 122 121 114 127C110 118 108 108 109 98Z" fill="url(#yoyoHairFront)"/>
-        <path d="M190 53C211 65 222 84 222 106C214 98 207 89 203 79C198 93 191 104 185 111C186 91 188 71 190 53Z" fill="#2a1a20"/>
-        <path d="M110 108C103 136 102 165 109 193C98 181 96 150 102 126C105 118 107 113 110 108Z" fill="#21161b"/>
-        <path d="M213 100C221 131 220 168 210 198C227 178 227 144 220 121Z" fill="#1a1217"/>
-        <path d="M128 77C140 63 155 57 173 57" fill="none" stroke="#91676a" stroke-width="2" stroke-linecap="round" opacity=".26"/>
-        <path d="M156 58C145 72 136 88 131 104" fill="none" stroke="#8b6265" stroke-width="1.15" stroke-linecap="round" opacity=".18"/>
-        <path d="M110 108C106 137 106 166 114 191" fill="none" stroke="#8b6265" stroke-width="1.35" stroke-linecap="round" opacity=".2"/>
-        <path d="M210 109C215 138 214 167 205 193" fill="none" stroke="#79545b" stroke-width="1.3" stroke-linecap="round" opacity=".2"/>
-      </g>
-
-      <path d="M74 203C65 244 62 284 70 320M72 210C65 246 65 279 72 309" fill="none" stroke="#744b50" stroke-width="1.5" stroke-linecap="round" opacity=".28"/>
-      <path d="M242 198C253 236 258 275 252 312M245 210C254 244 256 276 251 302" fill="none" stroke="#6b474d" stroke-width="1.5" stroke-linecap="round" opacity=".25"/>
-
-      <path d="M135 263C148 269 172 269 185 263" fill="none" stroke="#d1b16a" stroke-width="1.35"/>
-      <path d="M160 268L157 277L160 284L163 277Z" fill="#d4ae60"/>
-      <circle cx="204" cy="334" r="2.2" fill="#d6b46b" opacity=".86"/>
-      <path d="M104 292C104 322 101 353 95 380M216 292C216 322 219 353 225 380" fill="none" stroke="#8bb29d" stroke-width="1" opacity=".18"/>
-      <path d="M41 417C48 366 67 324 96 300" fill="none" stroke="#5c987d" stroke-width="1.2" opacity=".28"/>
-      <path d="M279 417C272 366 253 324 224 300" fill="none" stroke="#4e856c" stroke-width="1.2" opacity=".24"/>
-    `;
-
-    function yoyoArt(viewBox) {
-      return `<svg class="yoyo-svg" viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${YOYO_ART}</svg>`;
-    }
-
     function heroYoyoAvatar() {
-      return `<div class="avatar-hero">${yoyoArt("0 0 320 420")}</div>`;
+      return `<div class="avatar-hero" aria-hidden="true">🧑🏻‍💼</div>`;
     }
 
     function miniYoyoAvatar() {
-      return `<span class="mini-avatar player" aria-hidden="true">${yoyoArt("76 20 168 180")}</span>`;
+      return `<span class="mini-avatar player" aria-hidden="true">🧑🏻‍💼</span>`;
     }
 
     function renderTopbar() {
